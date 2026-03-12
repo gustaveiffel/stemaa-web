@@ -5,14 +5,24 @@
 \geometry{left=28mm, right=28mm, top=25mm, bottom=20mm}
 
 \usepackage{fontspec}
+% Idéal : Inter (installer via https://rsms.me/inter/ puis décommenter)
+% \setmainfont{Inter}[
+%   UprightFont = * Light,
+%   BoldFont = * Bold,
+%   ItalicFont = * Light Italic,
+% ]
+% \newfontfamily\fontmedium{Inter Medium}
+% \newfontfamily\fontbold{Inter Bold}
+% \newfontfamily\fontregular{Inter}
+% Fallback : Helvetica Neue (disponible macOS)
 \setmainfont{Helvetica Neue}[
   UprightFont = * Light,
   BoldFont = * Bold,
   ItalicFont = * Light Italic,
 ]
-\newfontfamily\intermedium{Helvetica Neue Medium}
-\newfontfamily\interbold{Helvetica Neue Bold}
-\newfontfamily\interregular{Helvetica Neue}
+\newfontfamily\fontmedium{Helvetica Neue Medium}
+\newfontfamily\fontbold{Helvetica Neue Bold}
+\newfontfamily\fontregular{Helvetica Neue}
 
 \usepackage{xcolor}
 \definecolor{noir}{HTML}{0A0A0A}
@@ -46,7 +56,7 @@
 
 % Section style
 \titleformat{\section}
-  {\fontsize{8.5}{10}\interbold}
+  {\fontsize{8.5}{10}\fontbold}
   {}
   {0pt}
   {\color{titresec}\addfontfeature{LetterSpace=18}\MakeUppercase}
@@ -54,7 +64,7 @@
 
 % Subsection style
 \titleformat{\subsection}
-  {\fontsize{10.5}{13}\interbold}
+  {\fontsize{10.5}{13}\fontbold}
   {}
   {0pt}
   {\color{noir}}
@@ -65,17 +75,25 @@
 
 % Info row
 \newcommand{\inforow}[2]{%
-  \makebox[26mm][l]{\fontsize{9}{11}\selectfont\color{labelgris}\intermedium #1}%
+  \makebox[26mm][l]{\fontsize{9}{11}\selectfont\color{labelgris}\fontmedium #1}%
   \fontsize{10}{12}\selectfont #2\par\vspace{0.5pt}%
 }
 
-% Swatch command
+% Swatch command (web palette)
 \newcommand{\swatch}[3]{%
   \begin{tikzpicture}[baseline=-2pt]
     \fill[#1] (0,0) rectangle (0.45,0.45);
     \draw[gris300] (0,0) rectangle (0.45,0.45);
   \end{tikzpicture}%
   \;\fontsize{7.5}{9}\selectfont\color{gris500}#2\enspace{\color{gris400}#3}%
+}
+
+% Swatch cell for tabular palette
+\newcommand{\cellswatch}[1]{%
+  \begin{tikzpicture}[baseline=-2pt]
+    \fill[#1] (0,0) rectangle (0.3,0.3);
+    \draw[gris300] (0,0) rectangle (0.3,0.3);
+  \end{tikzpicture}%
 }
 
 % Note box
@@ -111,28 +129,28 @@
 
 % Tag commands
 \newcommand{\tagsafe}[1]{%
-  {\tikz[baseline=-1pt]\node[fill=gris100!80!white,draw=rulergris,rounded corners=2pt,inner xsep=4pt,inner ysep=2pt,font=\fontsize{7}{8}\selectfont\intermedium\color{gris600}]{%
+  {\tikz[baseline=-1pt]\node[fill=gris100!80!white,draw=rulergris,rounded corners=2pt,inner xsep=4pt,inner ysep=2pt,font=\fontsize{7}{8}\selectfont\fontmedium\color{gris600}]{%
     \addfontfeature{LetterSpace=8}\MakeUppercase{#1}};}%
 }
 \newcommand{\tagbold}[1]{%
-  {\tikz[baseline=-1pt]\node[fill=noir,rounded corners=2pt,inner xsep=4pt,inner ysep=2pt,font=\fontsize{7}{8}\selectfont\intermedium\color{white}]{%
+  {\tikz[baseline=-1pt]\node[fill=noir,rounded corners=2pt,inner xsep=4pt,inner ysep=2pt,font=\fontsize{7}{8}\selectfont\fontmedium\color{white}]{%
     \addfontfeature{LetterSpace=8}\MakeUppercase{#1}};}%
 }
 
 % Face label
 \newcommand{\facelabel}[1]{%
-  {\fontsize{8}{10}\selectfont\interbold\color{titresec}\addfontfeature{LetterSpace=8}\MakeUppercase{#1}}%
+  {\fontsize{8}{10}\selectfont\fontbold\color{titresec}\addfontfeature{LetterSpace=8}\MakeUppercase{#1}}%
 }
 
-% Reusable verso card
+% Reusable verso card — ratio 85:55 (6.4 × 4.14 cm)
 \newcommand{\versocard}{%
   \begin{scope}[xshift=7cm]
-    \fill[white] (0,0) rectangle (6.4,3.68);
-    \draw[gris300] (0,0) rectangle (6.4,3.68);
-    \node[font=\fontsize{10}{12}\selectfont\intermedium,anchor=north west] at (0.5,3.25) {Augustin Amann};
-    \node[font=\fontsize{6.5}{8}\selectfont\color{gris500},anchor=north west] at (0.5,2.75) {\addfontfeature{LetterSpace=6}\MakeUppercase{ceo}};
+    \fill[white] (0,0) rectangle (6.4,4.14);
+    \draw[gris300] (0,0) rectangle (6.4,4.14);
+    \node[font=\fontsize{10}{12}\selectfont\fontmedium,anchor=north west] at (0.5,3.71) {Augustin Amann};
+    \node[font=\fontsize{6.5}{8}\selectfont\color{gris500},anchor=north west] at (0.5,3.21) {\addfontfeature{LetterSpace=6}\MakeUppercase{ceo}};
     \node[font=\fontsize{7}{10}\selectfont\color{gris500},anchor=south west,text width=5cm] at (0.5,0.35) {contact@stemaa.com\\+33 6 20 55 65 57\\stemaa.com};
-    \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,3.72) {Verso};
+    \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,4.18) {Verso};
   \end{scope}%
 }
 
@@ -145,11 +163,11 @@
 \end{minipage}%
 \hspace{5mm}%
 \begin{minipage}[c]{\dimexpr\textwidth-19mm}
-  {\fontsize{20}{24}\interbold Brief Carte de Visite\par}
+  {\fontsize{20}{24}\fontbold Brief Carte de Visite\par}
 \end{minipage}
 
 \vspace{2pt}
-{\fontsize{9}{11}\selectfont\color{gris500}\addfontfeature{LetterSpace=12}\MakeUppercase{Stemaa — Mars 2026}}
+{\fontsize{9}{11}\selectfont\color{gris500}\addfontfeature{LetterSpace=12}\MakeUppercase{Stemaa — v2.0 — Mars 2026}}
 
 \vspace{8pt}
 \ruler
@@ -160,7 +178,7 @@
 \inforow{Nom}{Augustin Amann}
 \inforow{Titre}{CEO}
 \inforow{Société}{STEMAA — SASU}
-\inforow{Baseline}{Engineering High-Performance Digital Solutions}
+\inforow{Baseline}{Engineering High-Performance Digital Solutions.}
 
 % ── Coordonnées ─────────────────────────────────────
 \section{Coordonnées}
@@ -178,198 +196,241 @@ Téléphone absent du site — confirmer si souhaité sur la carte.
 \vspace{2pt}
 \ruler
 
-% ── Charte graphique ────────────────────────────────
-\section{Charte graphique web — stemaa.com}
+% ── Charte graphique — Référence web ────────────────
+\section{Charte graphique — Référence web}
+
+{\fontsize{9}{11}\selectfont\color{gris600}
+Section de contexte. Les valeurs ci-dessous décrivent l'identité telle qu'elle existe sur stemaa.com. La transposition print est détaillée dans la section suivante.}
 
 \subsection{Palette}
 
-\noindent
-\swatch{noir}{neutral-950}{fond}\qquad
-\swatch{gris100}{neutral-100}{titres}\qquad
-\swatch{gris400}{neutral-400}{tagline}\qquad
-\swatch{gris500}{neutral-500}{corps}\qquad
-\swatch{gris600}{neutral-600}{secondaire}
-
-\vspace{2pt}
 {\fontsize{9}{11}\selectfont\color{gris600}
-Monochrome intégral (Tailwind neutral). Aucun accent. Hiérarchie par valeur de gris.}
+Monochrome intégral, aucun accent. Voir la palette unifiée avec mapping CMJN en section \textit{Spécifications print}.}
 
-\subsection{Typographie}
+\subsection{Typographie web}
 
 \begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, label={\color{gris400}—}]
-  \item {\intermedium Logo :} Italiana 400, uppercase, kerning custom (STE +0.2em, M +0.1em, AA −0.4em)
-  \item {\intermedium Titres :} Sans-serif, uppercase, tracking-widest, xs, semibold, neutral-300
-  \item {\intermedium Tagline :} uppercase, tracking 0.15em, sm, light, neutral-400
-  \item {\intermedium Corps :} sm, light, leading-relaxed, neutral-500
+  \item {\fontmedium Logo :} Italiana Regular, capitales, approche custom (STE +0.2\,em, M +0.1\,em, AA −0.4\,em)
+  \item {\fontmedium Titres :} Sans-serif, capitales, approche très large, $\sim$12\,px, demi-gras, \#D4D4D4
+  \item {\fontmedium Tagline :} Capitales, approche 0.15\,em, $\sim$14\,px, light, \#A3A3A3
+  \item {\fontmedium Corps :} $\sim$14\,px, light, interligne $\times$1.625, \#737373
 \end{itemize}
 
 \subsection{Esprit}
 
 {\fontsize{9}{11}\selectfont\color{gris600}
-Ultra-minimal. Centré, max-w-4xl. Espacement généreux. Séparateurs dégradés 1px, 128px centrés. Pas d'images, pas d'illustrations. Identité = typographie + rythme + espace négatif. Monogramme ``AA'' seul élément graphique.}
+Ultra-minimal. Composition centrée, largeur contenue. Espacement généreux. Séparateurs dégradés fins. Pas d'images, pas d'illustrations. Identité = typographie + rythme + espace négatif. Monogramme «\,AA\,» seul élément graphique.}
 
-\subsection{Équivalences CMJN}
+\newpage
+
+
+\subsection{Rendu web — référence}
+
+\IfFileExists{stemaa-web-reference.png}{%
+  \noindent\includegraphics[width=\textwidth]{stemaa-web-reference.png}
+
+  \vspace{2pt}
+  {\fontsize{8}{10}\selectfont\color{gris500}
+  Capture de stemaa.com — identité live de la marque. Le designer print doit s'aligner sur ce rendu : fond noir, typographie grise, espacement généreux, séparateur dégradé, composition centrée.}%
+}{%
+  \begin{notebox}
+  \fontsize{9}{11}\selectfont\color{labelgris}
+  Screenshot à fournir : placer le fichier \texttt{stemaa-web-reference.png} dans le dossier \texttt{docs/}.
+  \end{notebox}
+}
+
+\newpage
+
+% ── Spécifications print ───────────────────────────
+\section{Spécifications print}
+
+\subsection{Palette unifiée}
+
+{\fontsize{9}{11}\selectfont\color{gris600}
+Hiérarchie par valeur de gris uniquement. Six couleurs — mapping HEX → CMJN pour impression.}
+
+\vspace{4pt}
+
+\noindent
+{\fontsize{7.5}{9}\selectfont
+\begin{tabular}{@{}c@{\;\,}l@{\enspace}l@{\enspace}c@{\enspace}l@{}}
+  \cellswatch{noir}    & \color{gris500}\#0A0A0A & \color{gris400}fond        & \color{gris500}$\rightarrow$ & \color{gris500}N100 enrichi C40 M30 J30 N100 \\[3pt]
+  \cellswatch{gris100} & \color{gris500}\#F5F5F5 & \color{gris400}logotype    & \color{gris500}$\rightarrow$ & \color{gris500}réserve blanc papier \\[3pt]
+  \cellswatch{gris300} & \color{gris500}\#D4D4D4 & \color{gris400}titres      & \color{gris500}$\rightarrow$ & \color{gris500}N18 \\[3pt]
+  \cellswatch{gris400} & \color{gris500}\#A3A3A3 & \color{gris400}tagline     & \color{gris500}$\rightarrow$ & \color{gris500}N38 \\[3pt]
+  \cellswatch{gris500} & \color{gris500}\#737373 & \color{gris400}corps       & \color{gris500}$\rightarrow$ & \color{gris500}N55 \\[3pt]
+  \cellswatch{gris600} & \color{gris500}\#525252 & \color{gris400}secondaire  & \color{gris500}$\rightarrow$ & \color{gris500}N70 \\
+\end{tabular}}
+
+\vspace{4pt}
+{\fontsize{8.5}{10}\selectfont\color{gris500}
+Profil ICC : FOGRA39 (ISO Coated v2). Livraison PDF/X-4.}
+
+\subsection{Typographie print}
 
 \begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, label={\color{gris400}—}]
-  \item {\intermedium Noir fond} \texttt{\small\#0A0A0A} → N100 ou enrichi C40 M30 J30 N100
-  \item {\intermedium Blanc texte} \texttt{\small\#F5F5F5} → réserve (blanc papier)
-  \item {\intermedium Gris moyen} \texttt{\small\#737373} → N60
-  \item {\intermedium Gris clair} \texttt{\small\#A3A3A3} → N40
+  \item {\fontmedium Logotype :} Italiana Regular, capitales, approche custom (identique web)
+  \item {\fontmedium Titres / légendes :} Inter SemiBold, capitales, approche $\sim$100\,/\,1000\,em, 7–8\,pt
+  \item {\fontmedium Baseline :} Inter Light, capitales, approche 0.12–0.15\,em, 5.5–6\,pt
+  \item {\fontmedium Nom (verso) :} Inter Medium, 10\,pt
+  \item {\fontmedium Titre (verso) :} Inter Light, capitales, approche élargie, 6\,pt, gris N55
+  \item {\fontmedium Coordonnées (verso) :} Inter Light, bas de casse, 7.5\,pt, interligne 10\,pt, gris N55
 \end{itemize}
 
-\vspace{1pt}
-{\fontsize{8.5}{10}\selectfont\color{gris500}
-Profil ICC : FOGRA39 (ISO Coated v2). Livraison PDF/X-4. Monogramme vectoriel impératif.}
+\subsection{Papier \& finitions}
 
-\vspace{2pt}
-\ruler
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, label={\color{gris400}—}]
+  \item {\fontmedium Support :} Coton naturel 400\,g/m² (Gmund Cotton Max White, Crane Lettra Pearl White)
+  \item {\fontmedium Toucher :} Textile brut — pas de pelliculage. Le grain du coton suffit.
+  \item {\fontmedium Recto noir :} Teinté masse (Colorplan Ebony 400\,g) ou noir enrichi sur coton blanc
+  \item {\fontmedium Monogramme :} Débossage à sec (\textit{blind deboss}) — relief en creux, sans encre ni dorure
+  \item {\fontmedium Option :} Tranche colorée noire sur coton blanc épais
+\end{itemize}
 
-% ── Spécifications ──────────────────────────────────
-\section{Spécifications carte de visite}
+\begin{notebox}
+\fontsize{9}{11}\selectfont\color{labelgris}
+Si teinté masse noir (Colorplan) : le verso blanc nécessite un duplex collé (coton blanc + Colorplan noir). Confirmer faisabilité avec l'imprimeur.
+\end{notebox}
 
 \subsection{Format}
 
 \begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, label={\color{gris400}—}]
-  \item {\intermedium Dimensions :} 85 × 55 mm (standard européen)
-  \item {\intermedium Fond perdu :} 3 mm
-  \item {\intermedium Zone de sécurité :} 5 mm
-\end{itemize}
-
-\subsection{Papier}
-
-\begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, label={\color{gris400}—}]
-  \item {\intermedium Grammage :} 350 g/m² min. — 400 g/m² recommandé
-  \item {\intermedium Type :} Couché mat ou coton texturé (Conqueror, Gmund Cotton)
-  \item {\intermedium Finition recto :} Pelliculage mat soft-touch
-  \item {\intermedium Finition verso :} Mat non pelliculé ou soft-touch identique
-  \item {\intermedium Option :} Marquage à chaud (or, argent ou noir brillant) pour le monogramme
+  \item {\fontmedium Dimensions :} 85\,mm (L) × 55\,mm (H), format paysage (standard européen)
+  \item {\fontmedium Fond perdu :} 3\,mm
+  \item {\fontmedium Zone de sécurité :} 5\,mm
 \end{itemize}
 
 \subsection{Consignes}
 
 \begin{itemize}[leftmargin=1.2em, itemsep=0pt, parsep=0pt, label={\color{gris400}—}]
-  \item Italiana pour le logotype, Inter ou géométrique pour les coordonnées
+  \item Italiana pour le logotype, Inter pour les coordonnées
   \item Espace négatif généreux — ne pas surcharger
   \item Monochrome strict, aucun accent couleur
   \item Verso identique pour toutes les pistes
 \end{itemize}
 
-\ruler
+\begin{notebox}
+\fontsize{9}{11}\selectfont\color{labelgris}
+Les fichiers vectoriels du monogramme (AI/EPS/SVG) seront fournis séparément. Les rendus ci-dessous sont indicatifs (PNG).
+\end{notebox}
+
+\newpage
 
 % ── Pistes créatives ────────────────────────────────
 \section{Pistes créatives — Recto}
 
 {\fontsize{9}{11}\selectfont\color{gris600}
-Quatre pistes pour le recto. Verso commun : fond blanc mat, nom, titre (CEO), coordonnées. Inter/sans-serif, gris neutre. Pas de logo au verso.}
+Quatre pistes pour le recto. Verso commun : coton blanc naturel, nom, titre (CEO), coordonnées. Inter, gris neutre. Pas de logo au verso.}
 
 \vspace{3pt}
 
 \begin{pistebox}
-{\fontsize{10.5}{13}\selectfont\interbold Piste A — Logotype STEMAA}\enspace\tagsafe{Classique}
+{\fontsize{10.5}{13}\selectfont\fontbold Piste A — Logotype STEMAA}\enspace\tagsafe{Classique}
 
 \vspace{3pt}
 \facelabel{Recto}\\
 {\fontsize{9}{11}\selectfont\color{gris600}
-Fond noir mat. Logotype ``STEMAA'' centré H\,/\,V, Italiana uppercase, kerning custom. Baseline en dessous, petites capitales, gris moyen. Pas de monogramme. Approche typographique pure.}
+Fond noir (teinté masse ou imprimé). Logotype «\,STEMAA\,» centré H\,/\,V, Italiana capitales, approche custom. Baseline en dessous, petites capitales, gris moyen. Pas de monogramme. Pas de débossage — finition coton brut seul. Approche typographique pure.}
 \end{pistebox}
 
 \begin{pistebox}
-{\fontsize{10.5}{13}\selectfont\interbold Piste B — Monogramme centré}\enspace\tagsafe{Équilibré}
+{\fontsize{10.5}{13}\selectfont\fontbold Piste B — Monogramme centré}\enspace\tagsafe{Équilibré}
 
 \vspace{3pt}
 \facelabel{Recto}\\
 {\fontsize{9}{11}\selectfont\color{gris600}
-Fond noir mat. Monogramme ``AA'' centré, taille moyenne. Logotype ``STEMAA'' petites capitales en dessous, puis baseline. Composition symétrique classique.}
+Fond noir. Monogramme «\,AA\,» centré, taille moyenne, débossé à sec. Logotype «\,STEMAA\,» petites capitales en dessous, puis baseline. Composition symétrique classique.}
 \end{pistebox}
 
 \begin{pistebox}
-{\fontsize{10.5}{13}\selectfont\interbold Piste C — Monogramme coin / signature}\enspace\tagbold{Distinctif}
+{\fontsize{10.5}{13}\selectfont\fontbold Piste C — Monogramme coin / signature}\enspace\tagbold{Distinctif}
 
 \vspace{3pt}
 \facelabel{Recto}\\
 {\fontsize{9}{11}\selectfont\color{gris600}
-Fond noir mat. Monogramme ``AA'' bas gauche, petite taille, façon poinçon. Logotype centré haut. Grand vide central — la carte respire. Diagonale logo → monogramme.}
+Fond noir. Monogramme «\,AA\,» bas gauche, petite taille, façon poinçon, débossé à sec. Logotype centré haut. Grand vide central — la carte respire. Diagonale logo $\rightarrow$ monogramme. Baseline omise volontairement — respiration maximale.}
 \end{pistebox}
 
 \begin{pistebox}
-{\fontsize{10.5}{13}\selectfont\interbold Piste D — Monogramme en débord}\enspace\tagbold{Audacieux}
+{\fontsize{10.5}{13}\selectfont\fontbold Piste D — Monogramme en débord}\enspace\tagbold{Audacieux}
 
 \vspace{3pt}
 \facelabel{Recto}\\
 {\fontsize{9}{11}\selectfont\color{gris600}
-Fond noir mat. Monogramme ``AA'' très grand, tronqué par le bord droit — moitié gauche visible. Logotype discret bas gauche. Baseline optionnelle.}
+Fond noir. Monogramme «\,AA\,» très grand, tronqué par le bord droit — moitié gauche visible, débossé à sec. Logotype discret bas gauche. Baseline optionnelle.}
 \end{pistebox}
 
-\newpage
+\vspace{4pt}
+\ruler
 
 % ── Maquettes ───────────────────────────────────────
 \section{Rendus indicatifs}
 
 \vspace{2pt}
 
-% Piste A
-\noindent{\fontsize{9}{11}\selectfont\intermedium\color{gris700} Piste A — Logotype}
-\vspace{6pt}
+% Piste A — ratio 85:55 → 6.4 × 4.14 cm
+\noindent{\fontsize{9}{11}\selectfont\fontmedium\color{gris700} Piste A — Logotype}
+\vspace{3pt}
 
 \noindent
 \begin{tikzpicture}
-  \fill[noir] (0,0) rectangle (6.4,3.68);
-  \draw[gris300] (0,0) rectangle (6.4,3.68);
-  \node[font=\fontsize{9}{11}\selectfont\color{gris300},anchor=south] at (3.2,1.95) {\addfontfeature{LetterSpace=25}\MakeUppercase{Stemaa}};
-  \node[font=\fontsize{5}{6}\selectfont\color{gris600},anchor=north] at (3.2,1.75) {\addfontfeature{LetterSpace=10}\MakeUppercase{Engineering High-Performance Digital Solutions}};
-  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,3.72) {Recto};
+  \fill[noir] (0,0) rectangle (6.4,4.14);
+  \draw[gris300] (0,0) rectangle (6.4,4.14);
+  \node[font=\fontsize{9}{11}\selectfont\color{gris300},anchor=south] at (3.2,2.18) {\addfontfeature{LetterSpace=25}\MakeUppercase{Stemaa}};
+  \node[font=\fontsize{5}{6}\selectfont\color{gris600},anchor=north] at (3.2,1.98) {\addfontfeature{LetterSpace=10}\MakeUppercase{Engineering High-Performance Digital Solutions.}};
+  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,4.18) {Recto};
   \versocard
 \end{tikzpicture}
 
-\vspace{14pt}
+\vspace{8pt}
 
-% Piste B
-\noindent{\fontsize{9}{11}\selectfont\intermedium\color{gris700} Piste B — Monogramme centré}
-\vspace{6pt}
+% Piste B — Monogramme centré
+\noindent{\fontsize{9}{11}\selectfont\fontmedium\color{gris700} Piste B — Monogramme centré}
+\vspace{3pt}
 
 \noindent
 \begin{tikzpicture}
-  \fill[noir] (0,0) rectangle (6.4,3.68);
-  \draw[gris300] (0,0) rectangle (6.4,3.68);
-  \node[anchor=south] at (3.2,2.15) {\includegraphics[width=1.4cm]{logo-white.png}};
-  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=north] at (3.2,1.65) {\addfontfeature{LetterSpace=20}\MakeUppercase{Stemaa}};
-  \node[font=\fontsize{4.5}{5}\selectfont\color{gris600},anchor=north] at (3.2,1.25) {\addfontfeature{LetterSpace=8}\MakeUppercase{Engineering High-Performance Digital Solutions}};
-  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,3.72) {Recto};
+  \fill[noir] (0,0) rectangle (6.4,4.14);
+  \draw[gris300] (0,0) rectangle (6.4,4.14);
+  \node[anchor=south] at (3.2,2.13) {\includegraphics[width=1.4cm]{logo-white.png}};
+  \node[font=\fontsize{6}{7}\selectfont\color{gris300},anchor=north] at (3.2,1.88) {\addfontfeature{LetterSpace=20}\MakeUppercase{Stemaa}};
+  \node[font=\fontsize{4.5}{5}\selectfont\color{gris600},anchor=north] at (3.2,1.53) {\addfontfeature{LetterSpace=8}\MakeUppercase{Engineering High-Performance Digital Solutions.}};
+  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,4.18) {Recto};
   \versocard
 \end{tikzpicture}
 
-\vspace{14pt}
+\vspace{8pt}
 
-% Piste C
-\noindent{\fontsize{9}{11}\selectfont\intermedium\color{gris700} Piste C — Monogramme coin / signature}
-\vspace{6pt}
+% Piste C — Monogramme coin
+\noindent{\fontsize{9}{11}\selectfont\fontmedium\color{gris700} Piste C — Monogramme coin / signature}
+\vspace{3pt}
 
 \noindent
 \begin{tikzpicture}
-  \fill[noir] (0,0) rectangle (6.4,3.68);
-  \draw[gris300] (0,0) rectangle (6.4,3.68);
-  \node[font=\fontsize{6}{7}\selectfont\color{gris300},anchor=north] at (3.2,3.3) {\addfontfeature{LetterSpace=25}\MakeUppercase{Stemaa}};
+  \fill[noir] (0,0) rectangle (6.4,4.14);
+  \draw[gris300] (0,0) rectangle (6.4,4.14);
+  \node[font=\fontsize{6}{7}\selectfont\color{gris300},anchor=north] at (3.2,3.76) {\addfontfeature{LetterSpace=25}\MakeUppercase{Stemaa}};
   \node[anchor=south west] at (0.35,0.3) {\includegraphics[width=0.8cm]{logo-white.png}};
-  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,3.72) {Recto};
+  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,4.18) {Recto};
   \versocard
 \end{tikzpicture}
 
-\vspace{14pt}
+\vspace{8pt}
 
-% Piste D
-\noindent{\fontsize{9}{11}\selectfont\intermedium\color{gris700} Piste D — Monogramme en débord}
-\vspace{6pt}
+% Piste D — Monogramme en débord
+\noindent{\fontsize{9}{11}\selectfont\fontmedium\color{gris700} Piste D — Monogramme en débord}
+\vspace{3pt}
 
 \noindent
 \begin{tikzpicture}
   \begin{scope}
-    \clip (0,0) rectangle (6.4,3.68);
-    \fill[noir] (0,0) rectangle (6.4,3.68);
-    \node[anchor=east] at (6.8,1.84) {\includegraphics[width=3.2cm]{logo-white.png}};
-    \node[font=\fontsize{5.5}{7}\selectfont\color{gris400},anchor=south west] at (0.4,0.4) {\addfontfeature{LetterSpace=20}\MakeUppercase{Stemaa}};
+    \clip (0,0) rectangle (6.4,4.14);
+    \fill[noir] (0,0) rectangle (6.4,4.14);
+    \node[anchor=east] at (6.8,2.07) {\includegraphics[width=3.2cm]{logo-white.png}};
+    \node[font=\fontsize{5.5}{7}\selectfont\color{gris300},anchor=south west] at (0.4,0.4) {\addfontfeature{LetterSpace=20}\MakeUppercase{Stemaa}};
   \end{scope}
-  \draw[gris300] (0,0) rectangle (6.4,3.68);
-  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,3.72) {Recto};
+  \draw[gris300] (0,0) rectangle (6.4,4.14);
+  \node[font=\fontsize{6}{7}\selectfont\color{gris400},anchor=south west] at (0.1,4.18) {Recto};
   \versocard
 \end{tikzpicture}
 

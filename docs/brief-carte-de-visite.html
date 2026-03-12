@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Brief Carte de Visite — STEMAA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #1a1a1a;
+    line-height: 1.6;
+    padding: 48px 56px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 8px;
+  }
+
+  .header img { width: 56px; height: auto; }
+
+  .header h1 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 24px 0;
+  }
+
+  h2 {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #999;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+
+  h3:first-child { margin-top: 0; }
+
+  p, li {
+    font-size: 12px;
+    font-weight: 300;
+    color: #333;
+  }
+
+  ul { list-style: none; padding: 0; }
+  ul li { padding: 2px 0; }
+  ul li strong { font-weight: 500; color: #1a1a1a; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 4px 20px;
+    margin-bottom: 6px;
+  }
+
+  .info-grid .label { font-size: 11px; font-weight: 500; color: #666; }
+  .info-grid .value { font-size: 12px; font-weight: 300; }
+
+  .swatches {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 8px 0 12px;
+  }
+
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .swatch-color {
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+  }
+
+  .swatch-label { font-size: 10px; color: #888; }
+
+  .card-mockup {
+    margin-top: 16px;
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+  }
+
+  .card {
+    width: 320px;
+    height: 184px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+  }
+
+  .card-label {
+    position: absolute;
+    top: -18px;
+    left: 0;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #aaa;
+    font-weight: 500;
+  }
+
+  .card.recto { background: #0a0a0a; color: white; }
+  .card.recto img { width: 44px; filter: invert(1); margin-bottom: 14px; }
+  .card.recto .card-name { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 300; color: #ccc; }
+  .card.recto .card-baseline { font-size: 6.5px; letter-spacing: 0.15em; text-transform: uppercase; color: #666; margin-top: 10px; }
+
+  .card.verso { background: #fafafa; align-items: flex-start; justify-content: space-between; }
+  .card.verso .top { display: flex; flex-direction: column; gap: 2px; }
+  .card.verso .name { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; }
+  .card.verso .title { font-size: 9px; color: #888; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 300; }
+  .card.verso .bottom { font-size: 9px; color: #666; line-height: 1.8; font-weight: 300; }
+
+  .note {
+    background: #f8f8f8;
+    border-left: 3px solid #ddd;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #666;
+    font-weight: 300;
+  }
+
+  .section { margin-bottom: 24px; }
+
+  .avoid-break { break-inside: avoid; }
+
+  @media print {
+    body { padding: 36px 48px; }
+    @page { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="logo.png" alt="STEMAA Logo">
+  <h1>Brief Carte de Visite</h1>
+</div>
+<p class="subtitle">STEMAA — Mars 2026</p>
+
+<hr>
+
+<div class="section">
+  <h2>Identité</h2>
+  <div class="info-grid">
+    <span class="label">Nom</span>
+    <span class="value">Augustin Amann</span>
+    <span class="label">Titre</span>
+    <span class="value">CEO</span>
+    <span class="label">Société</span>
+    <span class="value">STEMAA — SASU</span>
+    <span class="label">Baseline</span>
+    <span class="value">Engineering High-Performance Digital Solutions</span>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Coordonnées</h2>
+  <div class="info-grid">
+    <span class="label">Email</span>
+    <span class="value">contact@stemaa.com</span>
+    <span class="label">Téléphone</span>
+    <span class="value">+33 6 20 55 65 57</span>
+    <span class="label">Site web</span>
+    <span class="value">stemaa.com</span>
+    <span class="label">Adresse</span>
+    <span class="value">23 rue de Crémone, 13006 Marseille</span>
+  </div>
+  <div class="note">
+    Le téléphone n'apparaît pas sur le site — à confirmer si souhaité sur la carte ou rester email + site uniquement.
+  </div>
+</div>
+
+<hr>
+
+<div class="section">
+  <h2>Charte graphique — stemaa.com</h2>
+
+  <h3>Palette</h3>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="swatch-color" style="background: #0a0a0a; border-color: #333;"></div>
+      <span class="swatch-label">neutral-950<br>fond</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #f5f5f5;"></div>
+      <span class="swatch-label">neutral-100<br>titres</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #a3a3a3;"></div>
+      <span class="swatch-label">neutral-400<br>tagline</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #737373;"></div>
+      <span class="swatch-label">neutral-500<br>corps</span>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background: #525252;"></div>
+      <span class="swatch-label">neutral-600<br>secondaire</span>
+    </div>
+  </div>
+  <p>Palette 100% monochrome (Tailwind neutral). Aucune couleur d'accent. Le contraste vient uniquement de la hiérarchie des gris.</p>
+
+  <h3>Typographie</h3>
+  <ul>
+    <li><strong>Logo "STEMAA" :</strong> Italiana (Google Fonts, serif, 400) — uppercase, kerning custom : "STE" 0.2em, "M" 0.1em, "AA" −0.4em</li>
+    <li><strong>Titres de section :</strong> Sans-serif (Inter/Geist) — uppercase, tracking-widest, xs, semibold, neutral-300</li>
+    <li><strong>Tagline :</strong> uppercase, tracking 0.15em, sm, light, neutral-400</li>
+    <li><strong>Corps :</strong> sm, light, leading-relaxed, neutral-500</li>
+  </ul>
+
+  <h3>Mise en page & Esprit</h3>
+  <p>
+    Ultra-minimal. Centré, max-w-4xl. Espacement généreux. Séparateurs : ligne dégradé 1px (transparent → neutral-600 → transparent), 128px, centrée.
+    Pas d'images, pas d'illustrations, pas de couleur. L'identité repose sur la typographie, le rythme et l'espace négatif. Le monogramme "AA" est le seul élément graphique.
+  </p>
+</div>
+
+<hr>
+
+<div class="section avoid-break">
+  <h2>Spécifications carte de visite</h2>
+
+  <h3>Format & Finition</h3>
+  <ul>
+    <li><strong>Dimensions :</strong> 85 × 55 mm (standard)</li>
+    <li><strong>Recto :</strong> Papier texturé noir mat — monogramme "AA" + logotype "STEMAA" + baseline</li>
+    <li><strong>Verso :</strong> Blanc mat — nom, titre, coordonnées</li>
+    <li><strong>Option premium :</strong> Marquage à chaud or ou argent pour le monogramme</li>
+  </ul>
+
+  <h3>Consignes</h3>
+  <ul>
+    <li>Reprendre la palette et la typographie du site (voir charte ci-dessus)</li>
+    <li>Italiana pour le logo, Inter/sans-serif géométrique pour les coordonnées</li>
+    <li>Beaucoup d'espace négatif — ne pas surcharger</li>
+    <li>Monochrome strict — aucune couleur d'accent</li>
+  </ul>
+</div>
+
+<hr>
+
+<div class="section avoid-break">
+  <h2>Maquette indicative</h2>
+  <div class="card-mockup">
+    <div style="position: relative;">
+      <div class="card recto">
+        <span class="card-label">Recto</span>
+        <img src="logo.png" alt="Logo STEMAA">
+        <span class="card-name">STEMAA</span>
+        <span class="card-baseline">Engineering High-Performance Digital Solutions</span>
+      </div>
+    </div>
+    <div style="position: relative;">
+      <div class="card verso">
+        <span class="card-label">Verso</span>
+        <div class="top">
+          <span class="name">Augustin Amann</span>
+          <span class="title">CEO</span>
+        </div>
+        <div class="bottom">
+          contact@stemaa.com<br>
+          +33 6 20 55 65 57<br>
+          stemaa.com
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

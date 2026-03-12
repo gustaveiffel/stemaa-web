@@ -11,8 +11,8 @@
   body {
     font-family: 'Inter', sans-serif;
     color: #1a1a1a;
-    line-height: 1.6;
-    padding: 48px 56px;
+    line-height: 1.55;
+    padding: 40px 52px;
     max-width: 900px;
     margin: 0 auto;
   }
@@ -21,29 +21,29 @@
     display: flex;
     align-items: center;
     gap: 24px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
-  .header img { width: 56px; height: auto; }
+  .header img { width: 52px; height: auto; }
 
   .header h1 {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 600;
     letter-spacing: 0.05em;
   }
 
   .subtitle {
-    font-size: 12px;
+    font-size: 11px;
     color: #888;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
 
   hr {
     border: none;
     border-top: 1px solid #e0e0e0;
-    margin: 24px 0;
+    margin: 16px 0;
   }
 
   h2 {
@@ -52,20 +52,20 @@
     text-transform: uppercase;
     letter-spacing: 0.2em;
     color: #999;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   h3 {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    margin-bottom: 6px;
-    margin-top: 16px;
+    margin-bottom: 4px;
+    margin-top: 12px;
   }
 
   h3:first-child { margin-top: 0; }
 
   p, li {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 300;
     color: #333;
   }
@@ -76,35 +76,35 @@
 
   .info-grid {
     display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 4px 20px;
-    margin-bottom: 6px;
+    grid-template-columns: 110px 1fr;
+    gap: 3px 16px;
+    margin-bottom: 4px;
   }
 
-  .info-grid .label { font-size: 11px; font-weight: 500; color: #666; }
-  .info-grid .value { font-size: 12px; font-weight: 300; }
+  .info-grid .label { font-size: 10px; font-weight: 500; color: #666; }
+  .info-grid .value { font-size: 11px; font-weight: 300; }
 
   .swatches {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
-    margin: 8px 0 12px;
+    margin: 6px 0 8px;
   }
 
   .swatch {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .swatch-color {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 3px;
     border: 1px solid #ddd;
   }
 
-  .swatch-label { font-size: 10px; color: #888; }
+  .swatch-label { font-size: 9px; color: #888; line-height: 1.3; }
 
   .card-mockup {
     margin-top: 16px;
@@ -151,19 +151,67 @@
   .note {
     background: #f8f8f8;
     border-left: 3px solid #ddd;
-    padding: 8px 12px;
-    margin-top: 8px;
-    font-size: 11px;
+    padding: 6px 10px;
+    margin-top: 6px;
+    font-size: 10px;
     color: #666;
     font-weight: 300;
   }
 
-  .section { margin-bottom: 24px; }
+  .section { margin-bottom: 18px; }
 
   .avoid-break { break-inside: avoid; }
+  .page-break { break-before: page; }
+
+  .piste {
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+  }
+
+  .piste-header {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .piste-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .piste-tag.safe { background: #f0f0f0; color: #666; }
+  .piste-tag.bold { background: #1a1a1a; color: #fff; }
+  .piste-tag.subtle { background: #f8f5f0; color: #999; }
+
+  .piste p {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #555;
+  }
+
+  .piste .recto-desc, .piste .verso-desc {
+    margin-top: 4px;
+  }
+
+  .piste .face-label {
+    font-size: 9px;
+    font-weight: 600;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
 
   @media print {
-    body { padding: 36px 48px; }
+    body { padding: 32px 44px; }
     @page { margin: 0; }
   }
 </style>
@@ -252,25 +300,34 @@
     Ultra-minimal. Centré, max-w-4xl. Espacement généreux. Séparateurs : ligne dégradé 1px (transparent → neutral-600 → transparent), 128px, centrée.
     Pas d'images, pas d'illustrations, pas de couleur. L'identité repose sur la typographie, le rythme et l'espace négatif. Le monogramme "AA" est le seul élément graphique.
   </p>
+
+  <h3>Adaptation print (CMJN)</h3>
+  <p>Les couleurs web (RGB) doivent être converties en CMJN pour l'impression. Équivalences recommandées :</p>
+  <ul>
+    <li><strong>Noir fond (neutral-950 #0A0A0A) :</strong> C0 M0 J0 N100 (noir 100%) ou enrichi C40 M30 J30 N100 pour un noir plus profond</li>
+    <li><strong>Blanc texte (neutral-100 #F5F5F5) :</strong> Blanc papier (réserve) — pas d'encre</li>
+    <li><strong>Gris moyen (neutral-500 #737373) :</strong> C0 M0 J0 N60</li>
+    <li><strong>Gris clair (neutral-400 #A3A3A3) :</strong> C0 M0 J0 N40</li>
+  </ul>
+  <p style="margin-top: 6px;">
+    Profil ICC : ISO Coated v2 (FOGRA39) ou équivalent. Fournir les fichiers en PDF/X-4. Résolution minimum 300 dpi pour le monogramme si bitmap (vectoriel préféré).
+  </p>
 </div>
 
-<hr>
-
-<div class="section avoid-break">
+<div class="section">
   <h2>Spécifications carte de visite</h2>
 
   <h3>Format & Finition</h3>
   <ul>
     <li><strong>Dimensions :</strong> 85 × 55 mm (standard)</li>
-    <li><strong>Recto :</strong> Papier texturé noir mat — monogramme "AA" + logotype "STEMAA" + baseline</li>
-    <li><strong>Verso :</strong> Blanc mat — nom, titre, coordonnées</li>
+    <li><strong>Verso (commun) :</strong> Blanc mat — nom, titre, coordonnées. Identique pour toutes les pistes.</li>
     <li><strong>Option premium :</strong> Marquage à chaud or ou argent pour le monogramme</li>
   </ul>
 
-  <h3>Consignes</h3>
+  <h3>Consignes générales</h3>
   <ul>
-    <li>Reprendre la palette et la typographie du site (voir charte ci-dessus)</li>
-    <li>Italiana pour le logo, Inter/sans-serif géométrique pour les coordonnées</li>
+    <li>Reprendre la palette et la typographie du site (voir charte page précédente)</li>
+    <li>Italiana pour le logo/logotype, Inter ou sans-serif géométrique pour les coordonnées</li>
     <li>Beaucoup d'espace négatif — ne pas surcharger</li>
     <li>Monochrome strict — aucune couleur d'accent</li>
   </ul>
@@ -278,13 +335,61 @@
 
 <hr>
 
+<div class="section">
+  <h2>Pistes créatives — Recto</h2>
+  <p style="margin-bottom: 12px;">Quatre pistes à explorer pour le recto. Le verso reste identique dans tous les cas : nom, titre (CEO), coordonnées sur fond blanc mat.</p>
+
+  <div class="piste avoid-break">
+    <div class="piste-header">Piste A — Logotype STEMAA<span class="piste-tag safe">Classique</span></div>
+    <div class="recto-desc">
+      <span class="face-label">Recto</span>
+      <p>
+        Fond noir mat. Le logotype "STEMAA" centré horizontalement et verticalement, en Italiana uppercase avec le kerning custom du site (espacement large sur "STE", serré sur "AA"). Baseline "Engineering High-Performance Digital Solutions" en dessous, petites capitales, gris moyen. Pas de monogramme. Approche typographique pure, fidèle au site.
+      </p>
+    </div>
+  </div>
+
+  <div class="piste avoid-break">
+    <div class="piste-header">Piste B — Monogramme centré<span class="piste-tag safe">Équilibré</span></div>
+    <div class="recto-desc">
+      <span class="face-label">Recto</span>
+      <p>
+        Fond noir mat. Monogramme "AA" centré, taille moyenne. En dessous : logotype "STEMAA" en petites capitales, puis baseline. Composition symétrique, classique. Le monogramme porte l'identité visuelle, le logotype assure la lisibilité.
+      </p>
+    </div>
+  </div>
+
+  <div class="piste avoid-break">
+    <div class="piste-header">Piste C — Monogramme en coin, signature<span class="piste-tag bold">Distinctif</span></div>
+    <div class="recto-desc">
+      <span class="face-label">Recto</span>
+      <p>
+        Fond noir mat. Monogramme "AA" positionné en bas à gauche, petite taille, comme une signature ou un poinçon. Le logotype "STEMAA" en haut à droite ou centré en haut. Grand espace vide au centre — la carte respire. Effet premium, rappelle les marques de luxe ou les cabinets d'architectes. Le regard circule du logo vers le monogramme en diagonale.
+      </p>
+    </div>
+  </div>
+
+  <div class="piste avoid-break">
+    <div class="piste-header">Piste D — Monogramme en débord<span class="piste-tag bold">Audacieux</span></div>
+    <div class="recto-desc">
+      <span class="face-label">Recto</span>
+      <p>
+        Fond noir mat. Monogramme "AA" très grand, positionné sur le bord droit de la carte, volontairement coupé/tronqué par le bord — seule la moitié gauche du monogramme est visible. Effet graphique fort : le "AA" déborde, suggère une envergure plus grande que le support. Logotype "STEMAA" discret en bas à gauche, petites capitales. Baseline optionnelle.
+      </p>
+    </div>
+  </div>
+
+  <p style="margin-top: 12px; font-size: 11px; color: #888; border-top: 1px solid #eee; padding-top: 10px;">
+    <strong style="color: #666;">Verso (commun) :</strong> Fond blanc mat. Augustin Amann — CEO en haut, coordonnées en bas. Inter/sans-serif, gris neutre. Pas de logo au verso.
+  </p>
+</div>
+
 <div class="section avoid-break">
-  <h2>Maquette indicative</h2>
+  <h2>Rendu indicatif — Piste A (Logotype)</h2>
   <div class="card-mockup">
     <div style="position: relative;">
       <div class="card recto">
         <span class="card-label">Recto</span>
-        <img src="logo.png" alt="Logo STEMAA">
         <span class="card-name">STEMAA</span>
         <span class="card-baseline">Engineering High-Performance Digital Solutions</span>
       </div>

@@ -21,8 +21,9 @@ const log: Logger = {
   error: (event, details) => console.error(JSON.stringify({ level: "error", event, ...details })),
 };
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) =>
-  handleContact(request, {
+export const onRequestPost: PagesFunction<Env> = async (context) => {
+  const { request, env } = context;
+  return handleContact(request, {
     store: d1Store(env.DB),
     notify: env.BREVO_API_KEY ? brevoNotifier(env.BREVO_API_KEY, env.CONTACT_FROM ?? DEFAULT_SENDER) : undefined,
     verifyHuman: env.TURNSTILE_SECRET_KEY
@@ -30,5 +31,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
       : undefined,
     log,
     now: () => new Date(),
-    waitUntil,
+    waitUntil: (p) => context.waitUntil(p),
   });
+};

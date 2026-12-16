@@ -117,6 +117,7 @@ describe("handleContact", () => {
     const res = await handleContact(post(VALID), d);
     expect(res.status).toBe(200);
     expect(d.log.warn).toHaveBeenCalledWith("contact.notify_disabled", expect.anything());
+    expect(d.log.warn).toHaveBeenCalledWith("contact.turnstile_disabled", expect.anything());
   });
 
   it("silently drops bots that fill the honeypot", async () => {
@@ -144,6 +145,27 @@ describe("handleContact", () => {
   it("rejects invalid JSON and oversized bodies", async () => {
     expect((await handleContact(post(null, "{nope"), deps())).status).toBe(400);
     expect((await handleContact(post(null, "x".repeat(20_001)), deps())).status).toBe(413);
+  });
+
+  it("rejects non-JSON content types (cross-site form posts)", async () => {
+    const req = new Request("https://stemaa.com/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(VALID),
+    });
+    expect((await handleContact(req, deps())).status).toBe(415);
+  });
+
+  it("still answers 200 when scheduling background work throws after storing", async () => {
+    const d = deps({
+      waitUntil: () => {
+        throw new Error("Illegal invocation");
+      },
+    });
+    const res = await handleContact(post(VALID), d);
+    expect(res.status).toBe(200);
+    expect((d.store as ReturnType<typeof memoryStore>).saved).toHaveLength(1);
+    expect(d.log.error).toHaveBeenCalledWith("contact.background_failed", expect.anything());
   });
 
   it("rejects invalid fields with 400", async () => {

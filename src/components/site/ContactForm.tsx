@@ -1,13 +1,13 @@
 "use client";
 
 import Script from "next/script";
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type { ContactContent } from "@/content/types";
 import type { Lang } from "@/lib/routes";
 import { CONTACT_LIMITS, HONEYPOT_FIELD } from "@/server/contact/limits";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const TURNSTILE_RESPONSE_FIELD = "cf-turnstile-response";
 const ENDPOINT = "/api/contact";
 
@@ -24,13 +24,45 @@ function fieldValue(data: FormData, name: string): string {
   return typeof v === "string" ? v : "";
 }
 
-function resetTurnstile(): void {
-  const turnstile = (window as unknown as { turnstile?: { reset: () => void } }).turnstile;
-  turnstile?.reset();
+interface TurnstileApi {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  reset: (id?: string) => void;
+  remove: (id: string) => void;
+}
+
+function turnstileApi(): TurnstileApi | undefined {
+  return (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+}
+
+/** Explicit render, so the widget also appears after client-side navigation. */
+function useTurnstile(lang: Lang) {
+  const ref = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+
+  const render = useCallback(() => {
+    const api = turnstileApi();
+    if (!TURNSTILE_SITE_KEY || !api || !ref.current || widgetId.current) return;
+    widgetId.current = api.render(ref.current, { sitekey: TURNSTILE_SITE_KEY, language: lang, theme: "dark" });
+  }, [lang]);
+
+  useEffect(() => {
+    render();
+    return () => {
+      if (widgetId.current) turnstileApi()?.remove(widgetId.current);
+      widgetId.current = null;
+    };
+  }, [render]);
+
+  const reset = useCallback(() => {
+    if (widgetId.current) turnstileApi()?.reset(widgetId.current);
+  }, []);
+
+  return { ref, render, reset };
 }
 
 export function ContactForm({ lang, strings, privacyHref }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
+  const turnstile = useTurnstile(lang);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,7 +93,7 @@ export function ContactForm({ lang, strings, privacyHref }: ContactFormProps) {
     } catch {
       setStatus("error");
     } finally {
-      resetTurnstile();
+      turnstile.reset();
     }
   }
 
@@ -91,7 +123,7 @@ export function ContactForm({ lang, strings, privacyHref }: ContactFormProps) {
           <input id="cf-website" name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
         </div>
         {TURNSTILE_SITE_KEY && (
-          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-language={lang} data-theme="dark" />
+          <div ref={turnstile.ref} />
         )}
         <p className="consent">
           {strings.consent} <a href={privacyHref}>{strings.privacyLink}</a>.
@@ -103,7 +135,7 @@ export function ContactForm({ lang, strings, privacyHref }: ContactFormProps) {
           </p>
         </div>
       </fieldset>
-      {TURNSTILE_SITE_KEY && <Script src={TURNSTILE_SCRIPT} strategy="afterInteractive" />}
+      {TURNSTILE_SITE_KEY && <Script src={TURNSTILE_SCRIPT} strategy="afterInteractive" onReady={turnstile.render} />}
     </form>
   );
 }

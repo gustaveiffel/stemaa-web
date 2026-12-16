@@ -51,6 +51,10 @@ export function errorMessage(e: unknown): string {
 }
 
 async function readJson(request: Request): Promise<{ body: unknown } | { status: number; error: ErrorCode }> {
+  const contentType = request.headers.get("Content-Type") ?? "";
+  if (!contentType.toLowerCase().startsWith("application/json")) return { status: 415, error: "unsupported_media_type" };
+  const declared = Number(request.headers.get("Content-Length") ?? "0");
+  if (declared > CONTACT_LIMITS.body * 4) return { status: 413, error: "body_too_large" };
   const raw = await request.text();
   if (raw.length > CONTACT_LIMITS.body) return { status: 413, error: "body_too_large" };
   try {
@@ -87,7 +91,9 @@ export async function handleContact(request: Request, deps: ContactDeps): Promis
 
   const ip = request.headers.get("CF-Connecting-IP");
 
-  if (deps.verifyHuman && !(await deps.verifyHuman(input.turnstileToken, ip))) {
+  if (!deps.verifyHuman) {
+    deps.log.warn("contact.turnstile_disabled", { reason: "TURNSTILE_SECRET_KEY not set" });
+  } else if (!(await deps.verifyHuman(input.turnstileToken, ip))) {
     return err(403, "challenge_failed");
   }
 
@@ -111,6 +117,11 @@ export async function handleContact(request: Request, deps: ContactDeps): Promis
     return err(500, "server_error");
   }
 
-  runInBackground(deps, message);
+  // The message is stored: from here on, never report a failure to the visitor.
+  try {
+    runInBackground(deps, message);
+  } catch (e: unknown) {
+    deps.log.error("contact.background_failed", { error: errorMessage(e) });
+  }
   return ok();
 }

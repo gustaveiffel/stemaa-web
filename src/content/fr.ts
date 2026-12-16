@@ -58,11 +58,13 @@ export const fr: SiteContent = {
     },
     delivery: {
       title: "Réalisation",
-      hook: "Du prototype au système en production.",
+      hook: "Des systèmes qui tiennent en exploitation.",
       paragraphs: [
-        "Quand le résultat est positif, nous le mettons en production. STEMAA conçoit et livre les systèmes.",
-        "Chaque livraison comprend les tests, les mesures et la documentation. La reprise par vos équipes se prépare dès le premier jour.",
+        "Un prototype prouve qu'une idée fonctionne. Un système doit fonctionner tous les jours, sur du matériel réel, avec des données imparfaites, entre les mains d'équipes qui ont autre chose à faire.",
+        "Nous concevons et construisons ces systèmes :",
       ],
+      closing:
+        "Nous livrons ce que nous avons mesuré, pas ce que nous avions promis. Et nous documentons tout pour que vos équipes n'aient plus besoin de nous.",
       list: {
         items: [
           "Plateformes de données et traitements en temps réel",

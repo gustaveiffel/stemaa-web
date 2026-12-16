@@ -38,6 +38,7 @@ export function SectionPage({ lang, id }: SectionPageProps) {
         </div>
         <div>
           {s.list && <ListBlock list={s.list} />}
+          {s.closing && <p className="note">{s.closing}</p>}
           {s.steps && (
             <ol>
               {s.steps.map((step) => (

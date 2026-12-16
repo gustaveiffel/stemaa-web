@@ -19,6 +19,8 @@ export interface SectionContent {
   readonly steps?: readonly Step[];
   readonly terms?: TitledList;
   readonly note?: string;
+  /** Shown after the list, in the same column, so the reading order matches the copy on mobile too. */
+  readonly closing?: string;
 }
 
 export interface ContactContent {

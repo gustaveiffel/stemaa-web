@@ -58,11 +58,13 @@ export const en: SiteContent = {
     },
     delivery: {
       title: "Delivery",
-      hook: "From prototype to production.",
+      hook: "Systems that hold up in operation.",
       paragraphs: [
-        "When the result is positive, we put it into production. STEMAA designs and delivers the systems.",
-        "Every delivery includes the tests, the measurements and the documentation. The handover to your teams is prepared from day one.",
+        "A prototype proves an idea works. A system has to work every day, on real hardware, with imperfect data, in the hands of teams who have other things to do.",
+        "We design and build these systems:",
       ],
+      closing:
+        "We deliver what we have measured, not what we promised. And we document everything so your teams no longer need us.",
       list: {
         items: [
           "Data platforms and real-time processing",

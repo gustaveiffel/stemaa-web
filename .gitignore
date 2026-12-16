@@ -47,3 +47,6 @@ out
 
 # Vercel
 .vercel
+
+# TypeScript
+*.tsbuildinfo

@@ -1,7 +1,7 @@
--- Create contacts table
-DROP TABLE IF EXISTS contacts;
+-- Contacts table — idempotent, safe to re-run (never drops data).
 
-CREATE TABLE contacts (
+
+CREATE TABLE IF NOT EXISTS contacts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
   email TEXT NOT NULL,
@@ -12,4 +12,9 @@ CREATE TABLE contacts (
 );
 
 -- Create index on created_at for faster queries
-CREATE INDEX idx_contacts_created_at ON contacts(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_contacts_created_at ON contacts(created_at DESC);
+
+-- Rate limiting by IP (functions/api/contact.ts).
+CREATE INDEX IF NOT EXISTS idx_contacts_ip_created ON contacts(ip_address, created_at);
+
+-- user_agent is no longer written (kept nullable for existing rows; cleared after 30 days by the retention purge).

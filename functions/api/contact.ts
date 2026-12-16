@@ -1,66 +1,34 @@
 /// <reference types="@cloudflare/workers-types" />
+import { brevoNotifier } from "../../src/server/contact/brevo";
+import { d1Store } from "../../src/server/contact/d1-store";
+import { handleContact, type Logger } from "../../src/server/contact/handler";
+import { turnstileVerifier } from "../../src/server/contact/turnstile";
 
 interface Env {
   DB: D1Database;
+  /** Secret (wrangler pages secret put BREVO_API_KEY). Optional: without it, messages are only stored. */
+  BREVO_API_KEY?: string;
+  /** Secret (wrangler pages secret put TURNSTILE_SECRET_KEY). Optional: without it, no challenge is checked. */
+  TURNSTILE_SECRET_KEY?: string;
+  /** Verified Brevo sender. */
+  CONTACT_FROM?: string;
 }
 
-interface ContactFormData {
-  name: string;
-  email: string;
-  message: string;
-}
+const DEFAULT_SENDER = "site@stemaa.com";
 
-export const onRequestPost: PagesFunction<Env> = async (context) => {
-  try {
-    const { request, env } = context;
-
-    // Parse request body
-    const body = await request.json() as ContactFormData;
-
-    // Validate input
-    if (!body.name || !body.email || !body.message) {
-      return new Response(
-        JSON.stringify({ error: "Missing required fields" }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return new Response(
-        JSON.stringify({ error: "Invalid email format" }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    // Get client info
-    const ipAddress = request.headers.get("CF-Connecting-IP") || "unknown";
-    const userAgent = request.headers.get("User-Agent") || "unknown";
-
-    // Insert into D1 database
-    await env.DB.prepare(
-      `INSERT INTO contacts (name, email, message, ip_address, user_agent)
-       VALUES (?, ?, ?, ?, ?)`
-    )
-      .bind(body.name, body.email, body.message, ipAddress, userAgent)
-      .run();
-
-    return new Response(
-      JSON.stringify({
-        success: true,
-        message: "Contact form submitted successfully"
-      }),
-      {
-        status: 200,
-        headers: { "Content-Type": "application/json" }
-      }
-    );
-  } catch (error) {
-    console.error("Error processing contact form:", error);
-    return new Response(
-      JSON.stringify({ error: "Internal server error" }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
-  }
+const log: Logger = {
+  warn: (event, details) => console.warn(JSON.stringify({ level: "warn", event, ...details })),
+  error: (event, details) => console.error(JSON.stringify({ level: "error", event, ...details })),
 };
+
+export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) =>
+  handleContact(request, {
+    store: d1Store(env.DB),
+    notify: env.BREVO_API_KEY ? brevoNotifier(env.BREVO_API_KEY, env.CONTACT_FROM ?? DEFAULT_SENDER) : undefined,
+    verifyHuman: env.TURNSTILE_SECRET_KEY
+      ? turnstileVerifier(env.TURNSTILE_SECRET_KEY, (d) => log.warn("contact.turnstile_rejected", d))
+      : undefined,
+    log,
+    now: () => new Date(),
+    waitUntil,
+  });

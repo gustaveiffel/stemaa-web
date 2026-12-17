@@ -1,78 +1,62 @@
-# Deployment Instructions
+# Déploiement — stemaa.com
 
-## Current Deployment
+Next.js 15 en export statique (`out/`) sur Cloudflare Pages (projet `stemaa-web`),
+Pages Function `functions/api/contact.ts`, base D1 `stemaa-contacts`.
 
-- **URL**: https://7ee63af8.stemaa-web.pages.dev
-- **Production URL**: https://stemaa-web.pages.dev
-
-## D1 Database Binding
-
-⚠️ **IMPORTANT**: You must bind the D1 database to your Cloudflare Pages project for the contact form to work.
-
-### Steps to bind D1 database:
-
-1. Go to [Cloudflare Pages Dashboard](https://dash.cloudflare.com/)
-2. Select your project: **stemaa-web**
-3. Go to **Settings** > **Functions**
-4. Scroll to **D1 database bindings**
-5. Click **Add binding**
-6. Configure:
-   - **Variable name**: `DB`
-   - **D1 database**: Select `stemaa-contacts`
-7. Click **Save**
-8. Redeploy your project (or wait for next deployment)
-
-## Database Information
-
-- **Database Name**: stemaa-contacts
-- **Database ID**: 363a10db-ca1e-45f5-b559-396b8f235a2a
-- **Binding Name**: DB
-- **Region**: WEUR (West Europe)
-
-## Viewing Contact Submissions
-
-To view contact form submissions:
+## Build et vérifications
 
 ```bash
-# View latest 10 submissions
-wrangler d1 execute stemaa-contacts --remote --command="SELECT * FROM contacts ORDER BY created_at DESC LIMIT 10"
-
-# View all submissions
-wrangler d1 execute stemaa-contacts --remote --command="SELECT * FROM contacts ORDER BY created_at DESC"
-
-# Count total submissions
-wrangler d1 execute stemaa-contacts --remote --command="SELECT COUNT(*) as total FROM contacts"
+pnpm install
+pnpm test          # tests unitaires du formulaire (vitest)
+pnpm typecheck     # app + Pages Functions
+pnpm build         # produit out/
 ```
 
-## Testing the Contact Form
+Les valeurs `NEXT_PUBLIC_*` (PostHog, clé de site Turnstile) sont **intégrées au build** :
+elles viennent de `.env.production` (versionné, valeurs publiques uniquement). Les mettre
+dans `[vars]` de `wrangler.toml` ou dans les variables d'exécution Pages n'a aucun effet sur
+le JavaScript du site.
 
-1. Go to your deployment URL
-2. Click "Contact"
-3. Fill out the form
-4. Submit
-5. Check the database to verify:
-   ```bash
-   wrangler d1 execute stemaa-contacts --remote --command="SELECT * FROM contacts ORDER BY created_at DESC LIMIT 1"
-   ```
-
-## Troubleshooting
-
-If the contact form doesn't work:
-
-1. Check that D1 binding is configured in Cloudflare Pages dashboard
-2. Verify the binding name is exactly `DB` (case-sensitive)
-3. Check browser console for errors
-4. Verify database is accessible:
-   ```bash
-   wrangler d1 execute stemaa-contacts --remote --command="SELECT 1"
-   ```
-
-## Redeployment
-
-To redeploy:
+## Preview (n'affecte pas la production)
 
 ```bash
-pnpm build && wrangler pages deploy out --project-name=stemaa-web
+pnpm build && npx wrangler pages deploy out --project-name=stemaa-web --branch=<branche>
 ```
 
-Or push to GitHub if connected to your repository.
+## Production — uniquement avec le go d'Augustin
+
+```bash
+pnpm build && npx wrangler pages deploy out --project-name=stemaa-web --branch=main
+```
+
+## Secrets (jamais dans le dépôt)
+
+```bash
+npx wrangler pages secret put BREVO_API_KEY --project-name=stemaa-web
+npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=stemaa-web
+```
+
+Sans `BREVO_API_KEY`, les messages sont enregistrés dans D1 sans notification email.
+Sans `TURNSTILE_SECRET_KEY`, aucun défi anti-robot n'est vérifié (le champ piège et la limite
+de 5 envois par heure et par IP restent actifs). Expéditeur Brevo : `site@stemaa.com`
+(variable `CONTACT_FROM` pour en changer), domaine à vérifier dans Brevo (SPF/DKIM sur
+Cloudflare, **sans toucher aux MX OVH**).
+
+## Base D1
+
+`schema/contact.sql` est idempotent (aucun `DROP`) :
+
+```bash
+npx wrangler d1 execute stemaa-contacts --remote --file schema/contact.sql
+npx wrangler d1 execute stemaa-contacts --remote --command="SELECT id, name, email, created_at FROM contacts ORDER BY created_at DESC LIMIT 10"
+```
+
+Conservation appliquée à chaque envoi : messages supprimés après 3 ans, adresse IP et
+user-agent effacés après 30 jours.
+
+## Développement local
+
+```bash
+npx wrangler d1 execute stemaa-contacts --local --file schema/contact.sql
+pnpm build && npx wrangler pages dev out --port 8799
+```

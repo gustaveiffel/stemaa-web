@@ -2,9 +2,10 @@ name = "stemaa-web"
 compatibility_date = "2024-12-01"
 pages_build_output_dir = "out"
 
-[vars]
-NEXT_PUBLIC_POSTHOG_KEY = "phc_JwpHRXyYUe1sPpqEhVqewlCz5RbUMNcpEiac7hwxHLD"
-NEXT_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com"
+# NEXT_PUBLIC_* values are inlined at build time: they live in .env.production,
+# not here ([vars] only reach Pages Functions at runtime).
+# Secrets (never in this file): BREVO_API_KEY, TURNSTILE_SECRET_KEY
+#   npx wrangler pages secret put <NAME> --project-name=stemaa-web
 
 [[d1_databases]]
 binding = "DB"

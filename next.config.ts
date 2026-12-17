@@ -6,8 +6,11 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // Disable API routes for static export
-  // We'll use Cloudflare Functions instead
+  // API routes live in functions/ (Cloudflare Pages Functions).
+  trailingSlash: false,
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;
